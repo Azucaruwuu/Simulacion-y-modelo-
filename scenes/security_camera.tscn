@@ -1,0 +1,90 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/security_camera.gd" id="1_security_cam"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_casing"]
+albedo_color = Color(0.92, 0.92, 0.94, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 0.08
+bottom_radius = 0.085
+height = 0.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.03, 0.07, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lens"]
+albedo_color = Color(0.04, 0.04, 0.06, 1)
+metallic = 0.8
+roughness = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lens"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.02
+
+[sub_resource type="SphereMesh" id="SphereMesh_led"]
+radius = 0.012
+height = 0.024
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_select"]
+radius = 0.35
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.28
+outer_radius = 0.34
+rings = 24
+ring_segments = 24
+
+[node name="SecurityCamera" type="Node3D"]
+script = ExtResource("1_security_cam")
+
+[node name="CameraModel" type="Node3D" parent="."]
+
+[node name="BaseMount" type="MeshInstance3D" parent="CameraModel"]
+mesh = SubResource("CylinderMesh_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_casing")
+
+[node name="Arm" type="MeshInstance3D" parent="CameraModel"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, -0.04, -0.02)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_casing")
+
+[node name="Body" type="MeshInstance3D" parent="CameraModel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.07, 0.03)
+mesh = SubResource("CylinderMesh_body")
+surface_material_override/0 = SubResource("StandardMaterial3D_casing")
+
+[node name="Lens" type="MeshInstance3D" parent="CameraModel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.07, 0.12)
+mesh = SubResource("CylinderMesh_lens")
+surface_material_override/0 = SubResource("StandardMaterial3D_lens")
+
+[node name="StatusLed" type="MeshInstance3D" parent="CameraModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, -0.03, 0.08)
+mesh = SubResource("SphereMesh_led")
+
+[node name="SelectionArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SelectionArea"]
+shape = SubResource("SphereShape3D_select")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.05, 0)
+visible = false
+mesh = SubResource("TorusMesh_ring")
+
+[node name="CablePath" type="Path3D" parent="."]
+
+[node name="CablePolygon" type="CSGPolygon3D" parent="."]
+visible = false
+mode = 2
+path_node = NodePath("../CablePath")
+polygon = PackedVector2Array(0.03, 0, 0.0212, 0.0212, 0, 0.03, -0.0212, 0.0212, -0.03, 0, -0.0212, -0.0212, 0, -0.03, 0.0212, -0.0212)
+smooth_faces = true
