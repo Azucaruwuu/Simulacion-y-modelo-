@@ -39,43 +39,85 @@ fov = 55.0
 [node name="CampusUnefa" parent="." instance=ExtResource("1_campus")]
 
 [node name="CamaraSeguridad1" parent="." instance=ExtResource("2_camera")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+transform = Transform3D(-0.309017, 0, 0.951057, 0, 1, 0, -0.951057, 0, -0.309017, 0.9, 3.685, -12.15)
 nombre_camara = "Cámara Entrada Principal"
 bloque_unefa = "Edificio Administrativo"
 tipo_cable = "UTP Cat6"
 destino_nvr = Vector3(15, 1, -15)
 
 [node name="CamaraSeguridad2" parent="." instance=ExtResource("2_camera")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 5, 3, -20)
+transform = Transform3D(-0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, -0.374607, 21.35, 7.385, -8.45)
 nombre_camara = "Cámara Pasillo Decanato"
 bloque_unefa = "Edificio Administrativo"
 tipo_cable = "UTP Cat6"
 destino_nvr = Vector3(15, 1, -15)
 
 [node name="CamaraSeguridad3" parent="." instance=ExtResource("2_camera")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -25, 3, 0)
+transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, -23.63, 8.785, -3.5)
 nombre_camara = "Cámara Módulo Aulas A"
 bloque_unefa = "Módulo de Aulas"
 tipo_cable = "Fibra Óptica"
 destino_nvr = Vector3(15, 1, -15)
 
 [node name="CamaraSeguridad4" parent="." instance=ExtResource("2_camera")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -35, 3, 5)
+transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, -15.35, 7.385, 17.45)
 nombre_camara = "Cámara Módulo Aulas B"
 bloque_unefa = "Módulo de Aulas"
 tipo_cable = "UTP Cat6"
 destino_nvr = Vector3(15, 1, -15)
 
 [node name="CamaraSeguridad5" parent="." instance=ExtResource("2_camera")]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 10, 3, 15)
+transform = Transform3D(0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, 0.374607, 21.35, 7.385, 17.45)
 nombre_camara = "Cámara Estacionamiento"
 bloque_unefa = "Garita y Estacionamiento"
 tipo_cable = "UTP Cat6"
 destino_nvr = Vector3(15, 1, -15)
 
 [node name="CamaraSeguridad6" parent="." instance=ExtResource("2_camera")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10, 3, -5)
+transform = Transform3D(0.422618, 0, -0.906308, 0, 1, 0, 0.906308, 0, 0.422618, 2.65, 7.385, 5.45)
 nombre_camara = "Cámara Patio Central y Cancha"
 bloque_unefa = "Plaza / Cancha Deportiva"
 tipo_cable = "Fibra Óptica"
+destino_nvr = Vector3(15, 1, -15)
+
+[node name="CamaraSeguridad7" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(-0.309017, 0, -0.951057, 0, 1, 0, 0.951057, 0, -0.309017, -6.85, 3.685, -12.15)
+nombre_camara = "Cámara Entrada Principal Derecha"
+bloque_unefa = "Edificio Administrativo"
+tipo_cable = "UTP Cat6"
+destino_nvr = Vector3(15, 1, -15)
+
+[node name="CamaraSeguridad8" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(-0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, -0.374607, -21.35, 7.385, -8.45)
+nombre_camara = "Cámara Fachada Norte Derecha"
+bloque_unefa = "Edificio Administrativo"
+tipo_cable = "UTP Cat6"
+destino_nvr = Vector3(15, 1, -15)
+
+[node name="CamaraSeguridad9" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(-0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, -0.927184, -23.63, 8.785, -4.45)
+nombre_camara = "Cámara Torre Escalera Norte"
+bloque_unefa = "Módulo de Aulas"
+tipo_cable = "Fibra Óptica"
+destino_nvr = Vector3(15, 1, -15)
+
+[node name="CamaraSeguridad10" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0.422618, 0, 0.906308, 0, 1, 0, -0.906308, 0, 0.422618, 3.4, 7.385, 5.45)
+nombre_camara = "Cámara Patio Central Este"
+bloque_unefa = "Plaza / Cancha Deportiva"
+tipo_cable = "Fibra Óptica"
+destino_nvr = Vector3(15, 1, -15)
+
+[node name="CamaraSeguridad11" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(-0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, -0.906308, 21.45, 7.385, 5.45)
+nombre_camara = "Cámara Lateral Este Principal"
+bloque_unefa = "Edificio Administrativo"
+tipo_cable = "UTP Cat6"
+destino_nvr = Vector3(15, 1, -15)
+
+[node name="CamaraSeguridad12" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0.927184, 0, 0.374607, 0, 1, 0, -0.374607, 0, 0.927184, 21.35, 7.385, 8.65)
+nombre_camara = "Cámara Lateral Este Ala Sur"
+bloque_unefa = "Garita y Estacionamiento"
+tipo_cable = "UTP Cat6"
 destino_nvr = Vector3(15, 1, -15)
