@@ -6,22 +6,22 @@ const GROUP_XRAY_ROOFS: StringName = &"xray_roofs"
 const XRAY_ALPHA: float = 0.20
 
 const WALL_NAME_PREFIXES: Array[String] = [
-	"Wall",
-	"Lintel",
-	"Sill",
-	"Partition",
-	"Glass",
-	"Pilaster",
-	"Frame",
-	"Mullion"
+	"Pared",
+	"Dintel",
+	"Antepecho",
+	"Tabique",
+	"Vidrio",
+	"Pilastra",
+	"Marco",
+	"Parteluz"
 ]
 const ROOF_NAME_PREFIXES: Array[String] = [
-	"Roof",
-	"Canopy",
-	"Pediment",
-	"Cornice",
-	"Corbel",
-	"Mezzanine"
+	"Techo",
+	"Marquesina",
+	"Fronton",
+	"Cornisa",
+	"Mensula",
+	"Entrepiso"
 ]
 
 @export var wall_nodes: Array[MeshInstance3D] = []

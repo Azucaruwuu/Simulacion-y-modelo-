@@ -70,11 +70,11 @@ signal hovered(is_hovering: bool)
 var is_selected: bool = false
 var is_hovered: bool = false
 
-@onready var selection_area: Area3D = $SelectionArea
-@onready var selection_ring: MeshInstance3D = $SelectionRing
-@onready var cable_path: Path3D = $CablePath
-@onready var cable_polygon: CSGPolygon3D = $CablePolygon
-@onready var status_led: MeshInstance3D = $CameraModel/StatusLed
+@onready var selection_area: Area3D = $AreaSeleccion
+@onready var selection_ring: MeshInstance3D = $AnilloSeleccion
+@onready var cable_path: Path3D = $RutaCable
+@onready var cable_polygon: CSGPolygon3D = $PoligonoCable
+@onready var status_led: MeshInstance3D = $ModeloCamara/LedEstado
 
 var _normal_cable_material: StandardMaterial3D
 var _xray_cable_material: StandardMaterial3D
