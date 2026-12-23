@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnfaetsrhuket"]
 
 [ext_resource type="Script" uid="uid://bq70q532bdo3n" path="res://scripts/campus_controller.gd" id="1_campus"]
+[ext_resource type="Texture2D" path="res://assets/unefa_escudo.png" id="2_escudo"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_unit"]
 top_radius = 1.0
@@ -199,6 +200,18 @@ roughness = 0.82
 
 [sub_resource type="PrismMesh" id="PrismMesh_ramp_left"]
 left_to_right = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_escudo"]
+size = Vector2(1.3, 1.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_mat_escudo_unefa"]
+transparency = 1
+albedo_texture = ExtResource("2_escudo")
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_mat_escudo_bg"]
+albedo_color = Color(0.88, 0.89, 0.92, 1)
+roughness = 0.72
 
 [node name="CampusUnefa" type="Node3D" unique_id=1296743515]
 script = ExtResource("1_campus")
@@ -3506,36 +3519,23 @@ mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_mat_pilaster_blue")
 
 [node name="CartelEscudo" type="Node3D" parent="PrincipalEdificio" unique_id=1900000005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6, -8.05)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1, -3, 6, -8.05)
 metadata/_edit_group_ = true
 
 [node name="MarcoCartelEscudo" type="MeshInstance3D" parent="PrincipalEdificio/CartelEscudo" unique_id=172343122]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 0.08, 0, 0, 0)
 mesh = SubResource("BoxMesh_unit")
-transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 0.1, 0, 0, 0)
-surface_material_override/0 = SubResource("Mat_mat_pilaster_blue")
+surface_material_override/0 = SubResource("Mat_mat_equip_slate")
 
 [node name="FondoCartelEscudo" type="MeshInstance3D" parent="PrincipalEdificio/CartelEscudo" unique_id=530774338]
-transform = Transform3D(1.22, 0, 0, 0, 1.22, 0, 0, 0, 0.1, 0, 0, -0.04)
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, 0, 0, 0.08, 0, 0, -0.02)
 mesh = SubResource("BoxMesh_unit")
-surface_material_override/0 = SubResource("Mat_mat_paint_white")
+surface_material_override/0 = SubResource("Mat_mat_escudo_bg")
 
-[node name="DiscoCartelEscudo" type="MeshInstance3D" parent="PrincipalEdificio/CartelEscudo" unique_id=131616650]
-transform = Transform3D(0.34, 0, 0, 0, 0, -0.34, 0, 0.04, 0, 0, 0.12, -0.1)
-mesh = SubResource("CylinderMesh_unit")
-surface_material_override/0 = SubResource("Mat_mat_royal_blue")
-
-[node name="OroCartelEscudo" type="MeshInstance3D" parent="PrincipalEdificio/CartelEscudo" unique_id=154896888]
-transform = Transform3D(0.34, 0, 0, 0, 0.18, 0, 0, 0, 0.03, 0, 0.12, -0.125)
-mesh = SubResource("BoxMesh_unit")
-surface_material_override/0 = SubResource("Mat_mat_gold")
-
-[node name="TextoCartelEscudo" type="Label3D" parent="PrincipalEdificio/CartelEscudo" unique_id=260455119]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.38, -0.13)
-pixel_size = 0.008
-modulate = Color(0.05, 0.28, 0.65, 1)
-text = "UNEFA"
-font_size = 20
-outline_size = 0
+[node name="EscudoUNEFA" type="MeshInstance3D" parent="PrincipalEdificio/CartelEscudo" unique_id=131616650]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.066)
+mesh = SubResource("QuadMesh_escudo")
+surface_material_override/0 = SubResource("Mat_mat_escudo_unefa")
 
 [node name="CartelInstDerecho" type="Node3D" parent="PrincipalEdificio" unique_id=1900000006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.82, 3.35, -8.05)
