@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_unit"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera_clara"]
+albedo_color = Color(0.88, 0.84, 0.75, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_borde_madera"]
+albedo_color = Color(0.62, 0.49, 0.34, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal_oscuro"]
+albedo_color = Color(0.14, 0.14, 0.16, 1)
+metallic = 0.55
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_silla_crema"]
+albedo_color = Color(0.86, 0.82, 0.72, 1)
+roughness = 0.6
+
+[node name="PupitreUnefa" type="Node3D"]
+
+[node name="Escritorio" type="Node3D" parent="."]
+
+[node name="TableroEscritorio" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.6, 0, 0, 0, 0.03, 0, 0, 0, 0.44, 0, 0.705, 0.08)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_madera_clara")
+
+[node name="PanelFrontal" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.54, 0, 0, 0, 0.14, 0, 0, 0, 0.02, 0, 0.62, 0.27)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_madera_clara")
+
+[node name="BandejaInferior" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.54, 0, 0, 0, 0.02, 0, 0, 0, 0.32, 0, 0.56, 0.1)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_borde_madera")
+
+[node name="PataEscritorioFI" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.025, 0, 0, 0, 0.69, 0, 0, 0, 0.025, -0.265, 0.345, 0.265)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="PataEscritorioFD" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.025, 0, 0, 0, 0.69, 0, 0, 0, 0.025, 0.265, 0.345, 0.265)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="PataEscritorioTI" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.025, 0, 0, 0, 0.69, 0, 0, 0, 0.025, -0.265, 0.345, -0.105)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="PataEscritorioTD" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.025, 0, 0, 0, 0.69, 0, 0, 0, 0.025, 0.265, 0.345, -0.105)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="TravesanoEscritorioI" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.022, 0, 0, 0, 0.022, 0, 0, 0, 0.37, -0.265, 0.16, 0.08)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="TravesanoEscritorioD" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.022, 0, 0, 0, 0.022, 0, 0, 0, 0.37, 0.265, 0.16, 0.08)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="TravesanoEscritorioT" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(0.53, 0, 0, 0, 0.022, 0, 0, 0, 0.022, 0, 0.16, -0.105)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="Silla" type="Node3D" parent="."]
+
+[node name="AsientoSilla" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.38, 0, 0, 0, 0.024, 0, 0, 0, 0.36, 0, 0.432, -0.28)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_silla_crema")
+
+[node name="RespaldoSilla" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.38, 0, 0, 0, 0.22, 0, 0, 0, 0.024, 0, 0.67, -0.45)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_silla_crema")
+
+[node name="PataSillaFI" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.022, 0, 0, 0, 0.42, 0, 0, 0, 0.022, -0.165, 0.21, -0.125)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="PataSillaFD" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.022, 0, 0, 0, 0.42, 0, 0, 0, 0.022, 0.165, 0.21, -0.125)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="PataSillaTI" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.022, 0, 0, 0, 0.42, 0, 0, 0, 0.022, -0.165, 0.21, -0.435)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="PataSillaTD" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.022, 0, 0, 0, 0.42, 0, 0, 0, 0.022, 0.165, 0.21, -0.435)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="SoporteRespaldoI" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.022, 0, 0, 0, 0.3, 0, 0, 0, 0.022, -0.165, 0.58, -0.445)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="SoporteRespaldoD" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.022, 0, 0, 0, 0.3, 0, 0, 0, 0.022, 0.165, 0.58, -0.445)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="TravesanoSillaI" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.31, -0.165, 0.15, -0.28)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")
+
+[node name="TravesanoSillaD" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.31, 0.165, 0.15, -0.28)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_metal_oscuro")

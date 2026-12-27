@@ -1,0 +1,327 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="PackedScene" path="res://components/pupitre_unefa.tscn" id="1_pupitre"]
+[ext_resource type="Texture2D" path="res://assets/baldosa_salon.png" id="2_baldosa"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_piso_ceramica"]
+albedo_texture = ExtResource("2_baldosa")
+roughness = 0.35
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_pared_baja"]
+albedo_color = Color(0.83, 0.75, 0.55, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_pared_alta"]
+albedo_color = Color(0.92, 0.9, 0.85, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_rodapie"]
+albedo_color = Color(0.66, 0.63, 0.56, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_cielo_raso"]
+albedo_color = Color(0.91, 0.9, 0.87, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_aluminio"]
+albedo_color = Color(0.76, 0.78, 0.82, 1)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_pizarra"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_rejilla_luz"]
+albedo_color = Color(0.62, 0.65, 0.68, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz_fluorescente"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.98, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_aire_blanco"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_aire_rejilla"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_toma_corriente"]
+albedo_color = Color(0.93, 0.93, 0.91, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera_clara"]
+albedo_color = Color(0.72, 0.55, 0.36, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal_oscuro"]
+albedo_color = Color(0.18, 0.19, 0.22, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_silla_crema"]
+albedo_color = Color(0.86, 0.82, 0.72, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_piso"]
+material = SubResource("Mat_piso_ceramica")
+size = Vector3(6.2, 0.02, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_techo"]
+material = SubResource("Mat_cielo_raso")
+size = Vector3(6.2, 0.04, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_marco_lampara"]
+material = SubResource("Mat_rejilla_luz")
+size = Vector3(1.2, 0.03, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_difusor_lampara"]
+material = SubResource("Mat_luz_fluorescente")
+size = Vector3(1.12, 0.02, 0.47)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_detector_humo"]
+material = SubResource("Mat_toma_corriente")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.04
+
+[sub_resource type="BoxMesh" id="BoxMesh_tabique_inf"]
+material = SubResource("Mat_pared_baja")
+size = Vector3(0.1, 1.25, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tabique_sup"]
+material = SubResource("Mat_pared_alta")
+size = Vector3(0.1, 2.13, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rodapie"]
+material = SubResource("Mat_rodapie")
+size = Vector3(0.03, 0.1, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_marco_pizarra"]
+material = SubResource("Mat_aluminio")
+size = Vector3(0.03, 1.14, 1.94)
+
+[sub_resource type="BoxMesh" id="BoxMesh_superficie_pizarra"]
+material = SubResource("Mat_pizarra")
+size = Vector3(0.02, 1.06, 1.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bandeja_pizarra"]
+material = SubResource("Mat_aluminio")
+size = Vector3(0.06, 0.03, 1.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tomacorriente"]
+material = SubResource("Mat_toma_corriente")
+size = Vector3(0.02, 0.12, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cuerpo_aire"]
+material = SubResource("Mat_aire_blanco")
+size = Vector3(0.36, 0.26, 1.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rejilla_aire"]
+material = SubResource("Mat_aire_rejilla")
+size = Vector3(0.04, 0.14, 1.12)
+
+[node name="SalonUnefa" type="Node3D"]
+
+[node name="PisoSalon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("BoxMesh_piso")
+
+[node name="TechoCieloRaso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)
+mesh = SubResource("BoxMesh_techo")
+
+[node name="LamparasTecho" type="Node3D" parent="."]
+
+[node name="MarcoLampara_1_1" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.335, -1.1)
+mesh = SubResource("BoxMesh_marco_lampara")
+
+[node name="DifusorLampara_1_1" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.325, -1.1)
+mesh = SubResource("BoxMesh_difusor_lampara")
+
+[node name="MarcoLampara_1_2" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.335, -1.1)
+mesh = SubResource("BoxMesh_marco_lampara")
+
+[node name="DifusorLampara_1_2" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.325, -1.1)
+mesh = SubResource("BoxMesh_difusor_lampara")
+
+[node name="MarcoLampara_1_3" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.335, -1.1)
+mesh = SubResource("BoxMesh_marco_lampara")
+
+[node name="DifusorLampara_1_3" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.325, -1.1)
+mesh = SubResource("BoxMesh_difusor_lampara")
+
+[node name="MarcoLampara_2_1" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.335, 1.1)
+mesh = SubResource("BoxMesh_marco_lampara")
+
+[node name="DifusorLampara_2_1" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.325, 1.1)
+mesh = SubResource("BoxMesh_difusor_lampara")
+
+[node name="MarcoLampara_2_2" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.335, 1.1)
+mesh = SubResource("BoxMesh_marco_lampara")
+
+[node name="DifusorLampara_2_2" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.325, 1.1)
+mesh = SubResource("BoxMesh_difusor_lampara")
+
+[node name="MarcoLampara_2_3" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.335, 1.1)
+mesh = SubResource("BoxMesh_marco_lampara")
+
+[node name="DifusorLampara_2_3" type="MeshInstance3D" parent="LamparasTecho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.325, 1.1)
+mesh = SubResource("BoxMesh_difusor_lampara")
+
+[node name="DetectorHumo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 3.32, 0)
+mesh = SubResource("CylinderMesh_detector_humo")
+
+[node name="TabiqueIzqInf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.625, 0)
+mesh = SubResource("BoxMesh_tabique_inf")
+
+[node name="TabiqueIzqSup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2.315, 0)
+mesh = SubResource("BoxMesh_tabique_sup")
+
+[node name="RodapieIzq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.985, 0.07, 0)
+mesh = SubResource("BoxMesh_rodapie")
+
+[node name="TabiqueDerInf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0.625, 0)
+mesh = SubResource("BoxMesh_tabique_inf")
+
+[node name="TabiqueDerSup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 2.315, 0)
+mesh = SubResource("BoxMesh_tabique_sup")
+
+[node name="RodapieDer" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.985, 0.07, 0)
+mesh = SubResource("BoxMesh_rodapie")
+
+[node name="Pizarras" type="Node3D" parent="."]
+
+[node name="MarcoPizarra1" type="MeshInstance3D" parent="Pizarras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.97, 1.68, -1.05)
+mesh = SubResource("BoxMesh_marco_pizarra")
+
+[node name="SuperficiePizarra1" type="MeshInstance3D" parent="Pizarras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96, 1.68, -1.05)
+mesh = SubResource("BoxMesh_superficie_pizarra")
+
+[node name="BandejaPizarra1" type="MeshInstance3D" parent="Pizarras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.09, -1.05)
+mesh = SubResource("BoxMesh_bandeja_pizarra")
+
+[node name="MarcoPizarra2" type="MeshInstance3D" parent="Pizarras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.97, 1.68, 1.05)
+mesh = SubResource("BoxMesh_marco_pizarra")
+
+[node name="SuperficiePizarra2" type="MeshInstance3D" parent="Pizarras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96, 1.68, 1.05)
+mesh = SubResource("BoxMesh_superficie_pizarra")
+
+[node name="BandejaPizarra2" type="MeshInstance3D" parent="Pizarras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.09, 1.05)
+mesh = SubResource("BoxMesh_bandeja_pizarra")
+
+[node name="Tomacorriente1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.985, 0.55, 0)
+mesh = SubResource("BoxMesh_tomacorriente")
+
+[node name="Tomacorriente2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.985, 0.55, 0.6)
+mesh = SubResource("BoxMesh_tomacorriente")
+
+[node name="AireAcondicionado" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.82, 2.95, -1.25)
+
+[node name="CuerpoAire" type="MeshInstance3D" parent="AireAcondicionado"]
+mesh = SubResource("BoxMesh_cuerpo_aire")
+
+[node name="RejillaAire" type="MeshInstance3D" parent="AireAcondicionado"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, -0.04, 0)
+mesh = SubResource("BoxMesh_rejilla_aire")
+
+[node name="MesaDocente" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.02, -1.65)
+
+[node name="PupitreDocente" parent="MesaDocente" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="Pupitres" type="Node3D" parent="."]
+
+[node name="Pupitre_F1_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, -1.6)
+
+[node name="Pupitre_F1_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, -1.6)
+
+[node name="Pupitre_F1_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, -1.6)
+
+[node name="Pupitre_F1_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, -1.6)
+
+[node name="Pupitre_F1_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, -1.6)
+
+[node name="Pupitre_F2_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, -0.55)
+
+[node name="Pupitre_F2_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, -0.55)
+
+[node name="Pupitre_F2_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, -0.55)
+
+[node name="Pupitre_F2_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, -0.55)
+
+[node name="Pupitre_F2_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, -0.55)
+
+[node name="Pupitre_F3_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, 0.5)
+
+[node name="Pupitre_F3_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, 0.5)
+
+[node name="Pupitre_F3_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, 0.5)
+
+[node name="Pupitre_F3_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, 0.5)
+
+[node name="Pupitre_F3_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, 0.5)
+
+[node name="Pupitre_F4_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, 1.55)
+
+[node name="Pupitre_F4_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, 1.55)
+
+[node name="Pupitre_F4_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, 1.55)
+
+[node name="Pupitre_F4_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, 1.55)
+
+[node name="Pupitre_F4_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, 1.55)
