@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/unefa_escudo.png" id="2_escudo"]
 [ext_resource type="PackedScene" path="res://components/salon_unefa.tscn" id="3_salon"]
 [ext_resource type="Texture2D" path="res://assets/baldosa_salon.png" id="4_baldosa"]
+[ext_resource type="Script" path="res://scripts/tv_cctv_wall.gd" id="5_tv_cctv"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_unit"]
 top_radius = 1.0
@@ -229,6 +230,21 @@ roughness = 0.4
 [sub_resource type="StandardMaterial3D" id="Mat_luz_fluorescente"]
 shading_mode = 0
 albedo_color = Color(0.95, 0.98, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_tv_cctv"]
+size = Vector2(2.04, 1.14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_aire_blanco_srv"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_aire_rejilla_srv"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_tv_pantalla_off"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.08, 0.12, 1)
 
 [node name="CampusUnefa" type="Node3D" unique_id=1296743515]
 script = ExtResource("1_campus")
@@ -2043,6 +2059,230 @@ surface_material_override/0 = SubResource("Mat_mat_equip_slate")
 transform = Transform3D(0.71, 0, 0, 0, 0.28, 0, 0, 0, 0.66, 18.495, 0.5, 2.6)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_mat_equip_black")
+
+[node name="RedRack42U_2" type="Node3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000001]
+
+[node name="RackZocalo" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000002]
+transform = Transform3D(0.9, 0, 0, 0, 0.1, 0, 0, 0, 0.9, 18.5, 0.23, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_dark")
+
+[node name="RackRespaldoPanel" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000003]
+transform = Transform3D(0.06, 0, 0, 0, 1.94, 0, 0, 0, 0.88, 18.91, 1.25, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_rack_frame")
+
+[node name="RackLateralN" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000004]
+transform = Transform3D(0.88, 0, 0, 0, 1.94, 0, 0, 0, 0.05, 18.5, 1.25, 1.135)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_rack_frame")
+
+[node name="RackLateralS" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000005]
+transform = Transform3D(0.88, 0, 0, 0, 1.94, 0, 0, 0, 0.05, 18.5, 1.25, 1.965)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_rack_frame")
+
+[node name="RackSupToldo" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000006]
+transform = Transform3D(0.9, 0, 0, 0, 0.08, 0, 0, 0, 0.9, 18.5, 2.26, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_dark")
+
+[node name="RackRielN" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000007]
+transform = Transform3D(0.06, 0, 0, 0, 1.94, 0, 0, 0, 0.06, 18.11, 1.25, 1.19)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="RackRielS" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000008]
+transform = Transform3D(0.06, 0, 0, 0, 1.94, 0, 0, 0, 0.06, 18.11, 1.25, 1.91)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="RackFrenteVidrio" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000009]
+transform = Transform3D(0.02, 0, 0, 0, 1.9, 0, 0, 0, 0.74, 18.06, 1.25, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_glass_rack")
+
+[node name="ParcheoPanel48P" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000010]
+transform = Transform3D(0.64, 0, 0, 0, 0.12, 0, 0, 0, 0.66, 18.46, 1.9, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="ParcheoPanelUtpFranja" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000011]
+transform = Transform3D(0.03, 0, 0, 0, 0.05, 0, 0, 0, 0.38, 18.135, 1.905, 1.44)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_cable_utp")
+
+[node name="ParcheoPanelFibraODF" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000012]
+transform = Transform3D(0.03, 0, 0, 0, 0.05, 0, 0, 0, 0.2, 18.135, 1.905, 1.75)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_cable_fiber")
+
+[node name="ConmutadorPoE48P" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000013]
+transform = Transform3D(0.66, 0, 0, 0, 0.14, 0, 0, 0, 0.66, 18.47, 1.61, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_slate")
+
+[node name="LedsConmutadorPoE" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000014]
+transform = Transform3D(0.03, 0, 0, 0, 0.04, 0, 0, 0, 0.56, 18.135, 1.61, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_led_green")
+
+[node name="NVR64Canales" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000015]
+transform = Transform3D(0.68, 0, 0, 0, 0.18, 0, 0, 0, 0.66, 18.48, 1.33, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_black")
+
+[node name="NVRLedEstado" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000016]
+transform = Transform3D(0.03, 0, 0, 0, 0.04, 0, 0, 0, 0.4, 18.135, 1.33, 1.5)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_led_blue")
+
+[node name="VMSServidorUnidad" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000017]
+transform = Transform3D(0.68, 0, 0, 0, 0.18, 0, 0, 0, 0.66, 18.48, 1.05, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_slate")
+
+[node name="RespaldoUPS3kVA" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_2" unique_id=1995000018]
+transform = Transform3D(0.71, 0, 0, 0, 0.28, 0, 0, 0, 0.66, 18.495, 0.5, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_black")
+
+[node name="RedRack42U_3" type="Node3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000019]
+
+[node name="RackZocalo" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000020]
+transform = Transform3D(0.9, 0, 0, 0, 0.1, 0, 0, 0, 0.9, 18.5, 0.23, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_dark")
+
+[node name="RackRespaldoPanel" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000021]
+transform = Transform3D(0.06, 0, 0, 0, 1.94, 0, 0, 0, 0.88, 18.91, 1.25, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_rack_frame")
+
+[node name="RackLateralN" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000022]
+transform = Transform3D(0.88, 0, 0, 0, 1.94, 0, 0, 0, 0.05, 18.5, 1.25, 3.235)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_rack_frame")
+
+[node name="RackLateralS" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000023]
+transform = Transform3D(0.88, 0, 0, 0, 1.94, 0, 0, 0, 0.05, 18.5, 1.25, 4.065)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_rack_frame")
+
+[node name="RackSupToldo" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000024]
+transform = Transform3D(0.9, 0, 0, 0, 0.08, 0, 0, 0, 0.9, 18.5, 2.26, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_dark")
+
+[node name="RackRielN" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000025]
+transform = Transform3D(0.06, 0, 0, 0, 1.94, 0, 0, 0, 0.06, 18.11, 1.25, 3.29)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="RackRielS" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000026]
+transform = Transform3D(0.06, 0, 0, 0, 1.94, 0, 0, 0, 0.06, 18.11, 1.25, 4.01)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="RackFrenteVidrio" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000027]
+transform = Transform3D(0.02, 0, 0, 0, 1.9, 0, 0, 0, 0.74, 18.06, 1.25, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_glass_rack")
+
+[node name="ParcheoPanel48P" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000028]
+transform = Transform3D(0.64, 0, 0, 0, 0.12, 0, 0, 0, 0.66, 18.46, 1.9, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="ParcheoPanelUtpFranja" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000029]
+transform = Transform3D(0.03, 0, 0, 0, 0.05, 0, 0, 0, 0.38, 18.135, 1.905, 3.54)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_cable_utp")
+
+[node name="ParcheoPanelFibraODF" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000030]
+transform = Transform3D(0.03, 0, 0, 0, 0.05, 0, 0, 0, 0.2, 18.135, 1.905, 3.85)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_cable_fiber")
+
+[node name="ConmutadorPoE48P" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000031]
+transform = Transform3D(0.66, 0, 0, 0, 0.14, 0, 0, 0, 0.66, 18.47, 1.61, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_slate")
+
+[node name="LedsConmutadorPoE" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000032]
+transform = Transform3D(0.03, 0, 0, 0, 0.04, 0, 0, 0, 0.56, 18.135, 1.61, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_led_green")
+
+[node name="NVR64Canales" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000033]
+transform = Transform3D(0.68, 0, 0, 0, 0.18, 0, 0, 0, 0.66, 18.48, 1.33, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_black")
+
+[node name="NVRLedEstado" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000034]
+transform = Transform3D(0.03, 0, 0, 0, 0.04, 0, 0, 0, 0.4, 18.135, 1.33, 3.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_led_blue")
+
+[node name="VMSServidorUnidad" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000035]
+transform = Transform3D(0.68, 0, 0, 0, 0.18, 0, 0, 0, 0.66, 18.48, 1.05, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_slate")
+
+[node name="RespaldoUPS3kVA" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/RedRack42U_3" unique_id=1995000036]
+transform = Transform3D(0.71, 0, 0, 0, 0.28, 0, 0, 0, 0.66, 18.495, 0.5, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_black")
+
+
+[node name="CableBandejaLateral" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000037]
+cast_shadow = 0
+transform = Transform3D(0.4, 0, 0, 0, 0.08, 0, 0, 0, 2.55, 18.5, 3.3, 2.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaBajada_2" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000038]
+cast_shadow = 0
+transform = Transform3D(0.3, 0, 0, 0, 0.96, 0, 0, 0, 0.4, 18.5, 2.78, 1.55)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaBajada_3" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000039]
+cast_shadow = 0
+transform = Transform3D(0.3, 0, 0, 0, 0.96, 0, 0, 0, 0.4, 18.5, 2.78, 3.65)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="AireAcondicionadoServidor" type="Node3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.57, 2.95, 2.3)
+
+[node name="CuerpoAire" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/AireAcondicionadoServidor" unique_id=1995000041]
+cast_shadow = 0
+transform = Transform3D(0.36, 0, 0, 0, 0.26, 0, 0, 0, 1.25, 0, 0, 0)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_aire_blanco_srv")
+
+[node name="RejillaAire" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/AireAcondicionadoServidor" unique_id=1995000042]
+cast_shadow = 0
+transform = Transform3D(0.04, 0, 0, 0, 0.14, 0, 0, 0, 1.12, -0.17, -0.04, 0)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_aire_rejilla_srv")
+
+[node name="TelevisorCCTV" type="Node3D" parent="PrincipalEdificio/ServidorSala" unique_id=1995000043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.66, 1.85, 2.3)
+script = ExtResource("5_tv_cctv")
+
+[node name="MarcoTelevisorCCTV" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/TelevisorCCTV" unique_id=1995000044]
+cast_shadow = 0
+transform = Transform3D(0.06, 0, 0, 0, 1.24, 0, 0, 0, 2.16, 0, 0, 0)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_equip_black")
+
+[node name="PantallaTelevisorCCTV" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/TelevisorCCTV" unique_id=1995000045]
+cast_shadow = 0
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.035, 0, 0)
+mesh = SubResource("QuadMesh_tv_cctv")
+surface_material_override/0 = SubResource("Mat_tv_pantalla_off")
 
 [node name="ServidorSalaLuz" type="OmniLight3D" parent="PrincipalEdificio/ServidorSala" unique_id=2009797928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 3.1, 2.5)
@@ -6205,476 +6445,615 @@ transform = Transform3D(-1.1452, 0, 0, 0, 1.0588, 0, 0, 0, -1.1, 17.2, 3.8, 14.2
 [node name="CielosYIluminacionCorredores" type="Node3D" parent="." unique_id=1980000001]
 
 [node name="TechoCieloCorredor_PPB" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000002]
+cast_shadow = 0
 transform = Transform3D(39.75, 0, 0, 0, 0.04, 0, 0, 0, 2.52, 0.875, 3.575, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLamparaCor_PPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000003]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -17.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000004]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -17.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000005]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -13.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000006]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -13.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000007]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -9.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000008]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -9.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000009]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -5.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000010]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -5.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000011]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -1.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000012]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -1.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000013]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 3.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000014]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 3.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000015]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 7.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000016]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 7.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000017]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 11.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000018]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 11.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000019]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 15.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000020]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 15.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPB_10" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000021]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 19.0, 3.550, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPB_10" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000022]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 19.0, 3.540, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="TechoCieloCorredor_PPA" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000023]
+cast_shadow = 0
 transform = Transform3D(39.75, 0, 0, 0, 0.04, 0, 0, 0, 2.52, 0.875, 7.375, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLamparaCor_PPA_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000024]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -17.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000025]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -17.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000026]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -13.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000027]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -13.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000028]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -9.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000029]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -9.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000030]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -5.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000031]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -5.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000032]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -1.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000033]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -1.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000034]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 3.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000035]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 3.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000036]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 7.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000037]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 7.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000038]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 11.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000039]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 11.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000040]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 15.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000041]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 15.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_PPA_10" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000042]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 19.0, 7.350, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_PPA_10" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000043]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 19.0, 7.340, -1.5)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="TechoCieloCorredor_SPB" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000044]
+cast_shadow = 0
 transform = Transform3D(35.5, 0, 0, 0, 0.04, 0, 0, 0, 2.26, 3.0, 3.575, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLamparaCor_SPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000045]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -13.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000046]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -13.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000047]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -9.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000048]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -9.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000049]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -5.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000050]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -5.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000051]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -1.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000052]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -1.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000053]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 3.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000054]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 3.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000055]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 7.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000056]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 7.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000057]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 11.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000058]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 11.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000059]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 15.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000060]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 15.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPB_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000061]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 19.0, 3.550, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPB_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000062]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 19.0, 3.540, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="TechoCieloCorredor_SPA" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000063]
+cast_shadow = 0
 transform = Transform3D(35.5, 0, 0, 0, 0.04, 0, 0, 0, 2.26, 3.0, 7.375, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLamparaCor_SPA_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000064]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -13.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000065]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -13.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000066]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -9.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000067]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -9.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000068]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -5.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_3" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000069]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -5.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000070]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -1.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_4" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000071]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -1.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000072]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 3.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_5" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000073]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 3.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000074]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 7.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_6" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000075]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 7.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000076]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 11.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_7" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000077]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 11.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000078]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 15.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_8" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000079]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 15.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLamparaCor_SPA_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000080]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 19.0, 7.350, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLamparaCor_SPA_9" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1980000081]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 19.0, 7.340, 10.425)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="TechoCielo_EntradaPB" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000001]
+cast_shadow = 0
 transform = Transform3D(4.0, 0, 0, 0, 0.04, 0, 0, 0, 4.95, -3.0, 3.575, -5.275)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLampara_EntradaPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000002]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -3.0, 3.550, -6.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLampara_EntradaPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000003]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -3.0, 3.540, -6.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLampara_EntradaPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000004]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -3.0, 3.550, -4.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLampara_EntradaPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000005]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -3.0, 3.540, -4.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="TechoCielo_PatioHallPB" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000006]
+cast_shadow = 0
 transform = Transform3D(3.5, 0, 0, 0, 0.04, 0, 0, 0, 4.95, -0.75, 3.575, 2.275)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLampara_PatioHallPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000007]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -0.75, 3.550, 1.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLampara_PatioHallPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000008]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -0.75, 3.540, 1.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLampara_PatioHallPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000009]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, -0.75, 3.550, 3.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLampara_PatioHallPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000010]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, -0.75, 3.540, 3.2)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="TechoCielo_ServidorPB" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000011]
+cast_shadow = 0
 transform = Transform3D(7.25, 0, 0, 0, 0.04, 0, 0, 0, 4.9, 17.125, 3.575, 2.3)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_cielo_corredor")
 
 [node name="MarcoLampara_ServidorPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000012]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 15.6, 3.550, 2.3)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLampara_ServidorPB_1" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000013]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 15.6, 3.540, 2.3)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
 
 [node name="MarcoLampara_ServidorPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000014]
+cast_shadow = 0
 transform = Transform3D(1.2, 0, 0, 0, 0.03, 0, 0, 0, 0.55, 18.6, 3.550, 2.3)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_rejilla_corredor")
 
 [node name="DifusorLampara_ServidorPB_2" type="MeshInstance3D" parent="CielosYIluminacionCorredores" unique_id=1990000015]
+cast_shadow = 0
 transform = Transform3D(1.12, 0, 0, 0, 0.02, 0, 0, 0, 0.47, 18.6, 3.540, 2.3)
 mesh = SubResource("BoxMesh_unit")
 surface_material_override/0 = SubResource("Mat_luz_fluorescente")
+
+[node name="BandejasPortacables" type="Node3D" parent="PrincipalEdificio/ServidorSala" unique_id=1998000001]
+
+[node name="CableBandejaPasillo_PPB" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000002]
+cast_shadow = 0
+transform = Transform3D(39.5, 0, 0, 0, 0.06, 0, 0, 0, 0.3, 0.75, 3.49, -2.45)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaPasillo_PPA" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000003]
+cast_shadow = 0
+transform = Transform3D(39.5, 0, 0, 0, 0.06, 0, 0, 0, 0.3, 0.75, 7.29, -2.45)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaPasillo_SPB" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000004]
+cast_shadow = 0
+transform = Transform3D(33.3, 0, 0, 0, 0.06, 0, 0, 0, 0.3, 2.15, 3.49, 9.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaPasillo_SPA" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000005]
+cast_shadow = 0
+transform = Transform3D(33.3, 0, 0, 0, 0.06, 0, 0, 0, 0.3, 2.15, 7.29, 9.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaCruce_Servidor" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000006]
+cast_shadow = 0
+transform = Transform3D(0.3, 0, 0, 0, 0.06, 0, 0, 0, 12.05, 18.5, 3.4, 3.575)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaMontante_PA_PB" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000007]
+cast_shadow = 0
+transform = Transform3D(0.3, 0, 0, 0, 3.8, 0, 0, 0, 0.3, 19.4, 5.39, -2.45)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")
+
+[node name="CableBandejaMontante_Sur_PA_PB" type="MeshInstance3D" parent="PrincipalEdificio/ServidorSala/BandejasPortacables" unique_id=1998000008]
+cast_shadow = 0
+transform = Transform3D(0.3, 0, 0, 0, 3.8, 0, 0, 0, 0.3, 18.5, 5.39, 9.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_mat_metal_silver")

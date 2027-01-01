@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/buildings/campus_unefa.tscn" id="1_campus"]
 [ext_resource type="PackedScene" path="res://scenes/security_camera.tscn" id="2_camera"]
 [ext_resource type="Script" path="res://scripts/free_orbit_camera.gd" id="3_orbit_cam"]
+[ext_resource type="PackedScene" path="res://components/hud_cctv.tscn" id="4_hud_cctv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.25, 0.55, 0.85, 1)
@@ -40,84 +41,220 @@ fov = 55.0
 
 [node name="CamaraSeguridad1" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(-0.309017, 0, 0.951057, 0, 1, 0, -0.951057, 0, -0.309017, 0.9, 3.685, -12.15)
+camera_id = "CAM-01"
 nombre_camara = "Cámara Entrada Principal"
 bloque_unefa = "Edificio Administrativo"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad2" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(-0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, -0.374607, 21.35, 7.385, -8.45)
+camera_id = "CAM-02"
 nombre_camara = "Cámara Pasillo Decanato"
 bloque_unefa = "Edificio Administrativo"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad3" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, -23.63, 8.785, -3.5)
+camera_id = "CAM-03"
 nombre_camara = "Cámara Módulo Aulas A"
 bloque_unefa = "Módulo de Aulas"
-tipo_cable = "Fibra Óptica"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+fov_range_meters = 20.0
 
 [node name="CamaraSeguridad4" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, -15.35, 7.385, 17.45)
+camera_id = "CAM-04"
 nombre_camara = "Cámara Módulo Aulas B"
 bloque_unefa = "Módulo de Aulas"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+fov_range_meters = 20.0
 
 [node name="CamaraSeguridad5" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, 0.374607, 21.35, 7.385, 17.45)
+camera_id = "CAM-05"
 nombre_camara = "Cámara Estacionamiento"
 bloque_unefa = "Garita y Estacionamiento"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+fov_range_meters = 20.0
 
 [node name="CamaraSeguridad6" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(0.422618, 0, -0.906308, 0, 1, 0, 0.906308, 0, 0.422618, 2.65, 7.385, 5.45)
+camera_id = "CAM-06"
 nombre_camara = "Cámara Patio Central y Cancha"
 bloque_unefa = "Plaza / Cancha Deportiva"
-tipo_cable = "Fibra Óptica"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad7" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(-0.309017, 0, -0.951057, 0, 1, 0, 0.951057, 0, -0.309017, -6.85, 3.685, -12.15)
+camera_id = "CAM-07"
 nombre_camara = "Cámara Entrada Principal Derecha"
 bloque_unefa = "Edificio Administrativo"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad8" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(-0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, -0.374607, -21.35, 7.385, -8.45)
+camera_id = "CAM-08"
 nombre_camara = "Cámara Fachada Norte Derecha"
 bloque_unefa = "Edificio Administrativo"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad9" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(-0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, -0.927184, -23.63, 8.785, -4.45)
+camera_id = "CAM-09"
 nombre_camara = "Cámara Torre Escalera Norte"
 bloque_unefa = "Módulo de Aulas"
-tipo_cable = "Fibra Óptica"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+fov_range_meters = 20.0
 
 [node name="CamaraSeguridad10" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(0.422618, 0, 0.906308, 0, 1, 0, -0.906308, 0, 0.422618, 3.4, 7.385, 5.45)
+camera_id = "CAM-10"
 nombre_camara = "Cámara Patio Central Este"
 bloque_unefa = "Plaza / Cancha Deportiva"
-tipo_cable = "Fibra Óptica"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad11" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(-0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, -0.906308, 21.45, 7.385, 5.45)
+camera_id = "CAM-11"
 nombre_camara = "Cámara Lateral Este Principal"
 bloque_unefa = "Edificio Administrativo"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+fov_range_meters = 18.0
 
 [node name="CamaraSeguridad12" parent="." instance=ExtResource("2_camera")]
 transform = Transform3D(0.927184, 0, 0.374607, 0, 1, 0, -0.374607, 0, 0.927184, 21.35, 7.385, 8.65)
+camera_id = "CAM-12"
 nombre_camara = "Cámara Lateral Este Ala Sur"
 bloque_unefa = "Garita y Estacionamiento"
-tipo_cable = "UTP Cat6"
-destino_nvr = Vector3(15, 1, -15)
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+fov_range_meters = 18.0
+
+[node name="CamaraSeguridad13" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.545, -7.2)
+camera_id = "CAM-13"
+nombre_camara = "Cámara Vestíbulo Entrada"
+bloque_unefa = "Interior Planta Baja"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+is_interior = true
+fov_range_meters = 10.0
+
+[node name="CamaraSeguridad14" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 3.545, -1.5)
+camera_id = "CAM-14"
+nombre_camara = "Cámara Pasillo PB Oeste"
+bloque_unefa = "Interior Planta Baja"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+is_interior = true
+fov_range_meters = 16.0
+
+[node name="CamaraSeguridad15" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17, 3.545, -1.5)
+camera_id = "CAM-15"
+nombre_camara = "Cámara Pasillo PB Este"
+bloque_unefa = "Interior Planta Baja"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+is_interior = true
+fov_range_meters = 16.0
+
+[node name="CamaraSeguridad16" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 7.345, -1.5)
+camera_id = "CAM-16"
+nombre_camara = "Cámara Pasillo PA Oeste"
+bloque_unefa = "Interior Planta Alta"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 2 - Norte/Oeste"
+destino_nvr = Vector3(18.5, 1.33, 1.55)
+is_interior = true
+fov_range_meters = 16.0
+
+[node name="CamaraSeguridad17" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11, 3.545, 10.425)
+camera_id = "CAM-17"
+nombre_camara = "Cámara Pasillo Ala Sur PB"
+bloque_unefa = "Ala Sur Planta Baja"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+is_interior = true
+fov_range_meters = 16.0
+
+[node name="CamaraSeguridad18" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11, 7.345, 10.425)
+camera_id = "CAM-18"
+nombre_camara = "Cámara Pasillo Ala Sur PA"
+bloque_unefa = "Ala Sur Planta Alta"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+is_interior = true
+fov_range_meters = 16.0
+
+[node name="CamaraSeguridad19" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0.615661, 0, 0.788011, 0, 1, 0, -0.788011, 0, 0.615661, 14.2, 3.545, 0.45)
+camera_id = "CAM-19"
+nombre_camara = "Cámara Cuarto de Racks"
+bloque_unefa = "Cuarto de Telecomunicaciones"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 1 - Principal"
+destino_nvr = Vector3(18.5, 1.33, 2.6)
+is_interior = true
+fov_range_meters = 8.0
+
+[node name="CamaraSeguridad20" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17, 7.345, -1.5)
+camera_id = "CAM-20"
+nombre_camara = "Cámara Pasillo PA Este"
+bloque_unefa = "Interior Planta Alta"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+is_interior = true
+fov_range_meters = 16.0
+
+[node name="CamaraSeguridad21" parent="." instance=ExtResource("2_camera")]
+transform = Transform3D(0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, 0.374607, -15.42, 7.385, 16.95)
+camera_id = "CAM-21"
+nombre_camara = "Cámara Esquina SO Ala Sur"
+bloque_unefa = "Perímetro Calle 6 / Av. 12"
+tipo_cable = "UTP Cat6A"
+target_rack = "Rack 3 - Ala Sur/Int."
+destino_nvr = Vector3(18.5, 1.33, 3.65)
+fov_range_meters = 20.0
+
+[node name="HudCctv" parent="." instance=ExtResource("4_hud_cctv")]

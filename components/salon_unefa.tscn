@@ -1,6 +1,6 @@
 [gd_scene load_steps=32 format=3]
 
-[ext_resource type="PackedScene" path="res://components/pupitre_unefa.tscn" id="1_pupitre"]
+[ext_resource type="ArrayMesh" path="res://assets/salon_pupitres.res" id="1_salon_pupitres"]
 [ext_resource type="Texture2D" path="res://assets/baldosa_salon.png" id="2_baldosa"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_piso_ceramica"]
@@ -129,122 +129,151 @@ size = Vector3(0.04, 0.14, 1.12)
 [node name="SalonUnefa" type="Node3D"]
 
 [node name="PisoSalon" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 mesh = SubResource("BoxMesh_piso")
 
 [node name="TechoCieloRaso" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)
 mesh = SubResource("BoxMesh_techo")
 
 [node name="LamparasTecho" type="Node3D" parent="."]
 
 [node name="MarcoLampara_1_1" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.335, -1.1)
 mesh = SubResource("BoxMesh_marco_lampara")
 
 [node name="DifusorLampara_1_1" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.325, -1.1)
 mesh = SubResource("BoxMesh_difusor_lampara")
 
 [node name="MarcoLampara_1_2" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.335, -1.1)
 mesh = SubResource("BoxMesh_marco_lampara")
 
 [node name="DifusorLampara_1_2" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.325, -1.1)
 mesh = SubResource("BoxMesh_difusor_lampara")
 
 [node name="MarcoLampara_1_3" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.335, -1.1)
 mesh = SubResource("BoxMesh_marco_lampara")
 
 [node name="DifusorLampara_1_3" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.325, -1.1)
 mesh = SubResource("BoxMesh_difusor_lampara")
 
 [node name="MarcoLampara_2_1" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.335, 1.1)
 mesh = SubResource("BoxMesh_marco_lampara")
 
 [node name="DifusorLampara_2_1" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.325, 1.1)
 mesh = SubResource("BoxMesh_difusor_lampara")
 
 [node name="MarcoLampara_2_2" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.335, 1.1)
 mesh = SubResource("BoxMesh_marco_lampara")
 
 [node name="DifusorLampara_2_2" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.325, 1.1)
 mesh = SubResource("BoxMesh_difusor_lampara")
 
 [node name="MarcoLampara_2_3" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.335, 1.1)
 mesh = SubResource("BoxMesh_marco_lampara")
 
 [node name="DifusorLampara_2_3" type="MeshInstance3D" parent="LamparasTecho"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.325, 1.1)
 mesh = SubResource("BoxMesh_difusor_lampara")
 
 [node name="DetectorHumo" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 3.32, 0)
 mesh = SubResource("CylinderMesh_detector_humo")
 
 [node name="TabiqueIzqInf" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.625, 0)
 mesh = SubResource("BoxMesh_tabique_inf")
 
 [node name="TabiqueIzqSup" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2.315, 0)
 mesh = SubResource("BoxMesh_tabique_sup")
 
 [node name="RodapieIzq" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.985, 0.07, 0)
 mesh = SubResource("BoxMesh_rodapie")
 
 [node name="TabiqueDerInf" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0.625, 0)
 mesh = SubResource("BoxMesh_tabique_inf")
 
 [node name="TabiqueDerSup" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 2.315, 0)
 mesh = SubResource("BoxMesh_tabique_sup")
 
 [node name="RodapieDer" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.985, 0.07, 0)
 mesh = SubResource("BoxMesh_rodapie")
 
 [node name="Pizarras" type="Node3D" parent="."]
 
 [node name="MarcoPizarra1" type="MeshInstance3D" parent="Pizarras"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.97, 1.68, -1.05)
 mesh = SubResource("BoxMesh_marco_pizarra")
 
 [node name="SuperficiePizarra1" type="MeshInstance3D" parent="Pizarras"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96, 1.68, -1.05)
 mesh = SubResource("BoxMesh_superficie_pizarra")
 
 [node name="BandejaPizarra1" type="MeshInstance3D" parent="Pizarras"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.09, -1.05)
 mesh = SubResource("BoxMesh_bandeja_pizarra")
 
 [node name="MarcoPizarra2" type="MeshInstance3D" parent="Pizarras"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.97, 1.68, 1.05)
 mesh = SubResource("BoxMesh_marco_pizarra")
 
 [node name="SuperficiePizarra2" type="MeshInstance3D" parent="Pizarras"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96, 1.68, 1.05)
 mesh = SubResource("BoxMesh_superficie_pizarra")
 
 [node name="BandejaPizarra2" type="MeshInstance3D" parent="Pizarras"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.09, 1.05)
 mesh = SubResource("BoxMesh_bandeja_pizarra")
 
 [node name="Tomacorriente1" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.985, 0.55, 0)
 mesh = SubResource("BoxMesh_tomacorriente")
 
 [node name="Tomacorriente2" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.985, 0.55, 0.6)
 mesh = SubResource("BoxMesh_tomacorriente")
 
@@ -252,76 +281,15 @@ mesh = SubResource("BoxMesh_tomacorriente")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.82, 2.95, -1.25)
 
 [node name="CuerpoAire" type="MeshInstance3D" parent="AireAcondicionado"]
+cast_shadow = 0
 mesh = SubResource("BoxMesh_cuerpo_aire")
 
 [node name="RejillaAire" type="MeshInstance3D" parent="AireAcondicionado"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, -0.04, 0)
 mesh = SubResource("BoxMesh_rejilla_aire")
 
-[node name="MesaDocente" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.02, -1.65)
-
-[node name="PupitreDocente" parent="MesaDocente" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
-
-[node name="Pupitres" type="Node3D" parent="."]
-
-[node name="Pupitre_F1_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, -1.6)
-
-[node name="Pupitre_F1_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, -1.6)
-
-[node name="Pupitre_F1_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, -1.6)
-
-[node name="Pupitre_F1_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, -1.6)
-
-[node name="Pupitre_F1_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, -1.6)
-
-[node name="Pupitre_F2_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, -0.55)
-
-[node name="Pupitre_F2_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, -0.55)
-
-[node name="Pupitre_F2_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, -0.55)
-
-[node name="Pupitre_F2_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, -0.55)
-
-[node name="Pupitre_F2_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, -0.55)
-
-[node name="Pupitre_F3_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, 0.5)
-
-[node name="Pupitre_F3_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, 0.5)
-
-[node name="Pupitre_F3_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, 0.5)
-
-[node name="Pupitre_F3_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, 0.5)
-
-[node name="Pupitre_F3_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, 0.5)
-
-[node name="Pupitre_F4_C1" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.2, 0.02, 1.55)
-
-[node name="Pupitre_F4_C2" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0.02, 1.55)
-
-[node name="Pupitre_F4_C3" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0.02, 1.55)
-
-[node name="Pupitre_F4_C4" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0.02, 1.55)
-
-[node name="Pupitre_F4_C5" parent="Pupitres" instance=ExtResource("1_pupitre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.4, 0.02, 1.55)
+[node name="PupitresSalon" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+cast_shadow = 0
+mesh = ExtResource("1_salon_pupitres")

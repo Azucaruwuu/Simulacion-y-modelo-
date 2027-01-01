@@ -10,10 +10,12 @@ signal camera_deselected(camera_node: Node)
 signal view_mode_changed(new_mode: ViewMode)
 signal xray_mode_toggled(enabled: bool)
 signal all_cables_toggled(enabled: bool)
+signal coverage_toggled(enabled: bool)
 
 var selected_camera: Node = null
 var current_view_mode: ViewMode = ViewMode.NORMAL
 var all_cables_visible: bool = false
+var coverage_visible: bool = false
 
 func select_camera(camera: Node) -> void:
 	if selected_camera == camera:
@@ -62,3 +64,12 @@ func toggle_all_cables(enabled: bool) -> void:
 
 func is_all_cables_visible() -> bool:
 	return all_cables_visible
+
+func toggle_coverage(enabled: bool) -> void:
+	if coverage_visible == enabled:
+		return
+	coverage_visible = enabled
+	coverage_toggled.emit(coverage_visible)
+
+func is_coverage_visible() -> bool:
+	return coverage_visible

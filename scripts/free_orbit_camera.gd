@@ -33,6 +33,12 @@ func _ready() -> void:
 			_on_simulation_camera_selected(sim_state.selected_camera)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not current:
+		if is_right_mouse_pressed:
+			is_right_mouse_pressed = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		return
+
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_RIGHT:
@@ -61,6 +67,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_update_free_rotation()
 
 func _process(delta: float) -> void:
+	if not current:
+		return
+
 	if target_camera_node != null and is_instance_valid(target_camera_node):
 		_process_orbit_mode(delta)
 	else:
@@ -123,6 +132,13 @@ func _process_orbit_mode(delta: float) -> void:
 		if absf(look_dir.dot(Vector3.UP)) < 0.999:
 			var target_transform: Transform3D = global_transform.looking_at(focus_pos, Vector3.UP)
 			global_transform = global_transform.interpolate_with(target_transform, t)
+
+func activate_free_view() -> void:
+	target_camera_node = null
+	is_right_mouse_pressed = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	make_current()
+
 
 func _on_simulation_camera_selected(camera: Node) -> void:
 	if camera is Node3D:
